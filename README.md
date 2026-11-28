@@ -1,29 +1,72 @@
-# Python Portfolio
+# Python Projects
 
-Pythonによる業務改善・デスクトップツールの制作記録です。
+### 「面倒」を、毎日使えるツールに変える。
 
-ゲーム開発でのプログラミング・プログラムチームリーダー経験や、業務用ツールの制作経験をもとに、日常の作業を使いやすくするツールを開発しています。現在はPythonの学習を継続しながら、生成AIも開発支援に利用し、操作性やテストを重視して改善に取り組んでいます。
+Pythonを中心に、**業務の効率化・使いやすいデスクトップGUI・AIとの連携**に取り組んでいます。  
+ファイル検索やPDF作成などの実務ツールから、ChatGPTとクラウドを組み合わせた付箋アプリまで。機能を実装するだけでなく、**実際の操作、画面の見やすさ、データの扱い、テスト、説明資料**まで含めて改善を重ねています。
 
-## 公開作品
+ゲーム開発におけるプログラミングとプログラムチームのリーダー経験を経て、現在はPythonでのツール開発と生成AIを活用した開発手法に取り組んでいます。
 
-| 業務でのファイル検索・コピー | GUIのテーマ設計 |
+---
+
+## 注目作品：MemoCha（メモチャ）
+
+### ChatGPTに話す。メモが残る。PCでも、スマホでも。
+
+**[MemoCha](https://github.com/e-ohtsuka/memocha)** は、Windowsの付箋を **ChatGPTからも操作できる** ようにしたアプリです。普通のデスクトップ付箋として手入力できるだけでなく、MCP連携により、ChatGPTへの依頼から **新規作成・一覧取得・本文確認・更新** を行えます。
+
+さらに、Cloudflareでデータを同期し、**Windowsとスマートフォンの両方でメモを確認・整理**できます。Windows PCの電源が入っていなくても、ChatGPTからクラウド側へ付箋を登録でき、PCでは次回の同期時に受信します。
+
+<p align="center">
+  <a href="https://github.com/e-ohtsuka/memocha"><img src="images/memocha_windows.png" width="500" alt="MemoCha Windows版の付箋画面（テストデータ）"></a>
+  &nbsp;
+  <a href="https://github.com/e-ohtsuka/memocha"><img src="images/memocha_mobile.png" width="205" alt="MemoCha スマホWeb版の画面（テストデータ）"></a>
+</p>
+
+<p align="center"><sub>左：Windows版　｜　右：スマホ版（説明用サンプル画像）</sub></p>
+
+**このアプリで工夫したこと**
+
+- **AIとの接続**：MCPとGitHub OAuthを使い、ChatGPTから付箋データへアクセスできる仕組みを構築。
+- **端末をまたぐ同期**：Cloudflare Workers・D1を利用し、更新の競合検出や削除・復元の同期を考慮。
+- **操作性**：Windowsの独立した付箋、3段階ピン留め、スマホPWA、Windows高DPI環境での文字表示を調整。
+
+<p align="center"><img src="images/memocha_連携構成.svg" width="960" alt="ChatGPT → MCP → Cloudflare Worker・D1 と、Windows版・スマホ版の双方向同期の概略図"></p>
+
+**使用技術：** Python / Tkinter / TypeScript / Cloudflare Workers・D1 / GitHub OAuth / MCP / PWA
+
+**[ソースコード・README](https://github.com/e-ohtsuka/memocha)** ｜ **[機能紹介](https://github.com/e-ohtsuka/memocha/blob/main/機能紹介.html)** ｜ **[操作ガイド](https://github.com/e-ohtsuka/memocha/blob/main/操作ガイド.html)**
+
+> **公開状況：v0.7.12（ソースコード公開版）**  
+> Windows版は単独でも利用できますが、スマホ・ChatGPT連携は利用者自身のCloudflare環境とGitHub OAuthの設定が必要です。第三者環境での一連の初期構築やEXE配布は検証途中です。画面には説明用のサンプルデータを使用しています。
+
+---
+
+## ほかの公開作品
+
+| File-Search — 漢字で探し、連番でコピー | GUI Design Studio — GUIの見た目を設計 |
 | :--- | :--- |
-| <a href="https://github.com/e-ohtsuka/file-search"><img src="https://raw.githubusercontent.com/e-ohtsuka/file-search/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" alt="File-Searchの画面見本" width="340"></a><br><strong><a href="https://github.com/e-ohtsuka/file-search">File-Search</a></strong><br>氏名の漢字を直接入力しづらい場合でも、思い出せる漢字を手掛かりにファイルを検索。文字の一致数で候補を並べ、連番付きのファイルコピーを支援します。<br><sub>Python / Tkinter・ttk / ファイル操作</sub> | <a href="https://github.com/e-ohtsuka/gui-design-studio"><img src="https://raw.githubusercontent.com/e-ohtsuka/gui-design-studio/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" alt="GUI Design Studioの画面見本" width="340"></a><br><strong><a href="https://github.com/e-ohtsuka/gui-design-studio">GUI Design Studio</a></strong><br>Tkinter・ttkアプリの配色や部品の外観をプレビューしながら調整。20種類の配色、4種類の形状プリセットを備え、設定をJSONとPythonコードに出力します。<br><sub>Python / Tkinter・ttk / テーマ設計</sub> |
+| <a href="https://github.com/e-ohtsuka/file-search"><img src="https://raw.githubusercontent.com/e-ohtsuka/file-search/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" width="390" alt="File-Searchの実行画面"></a> | <a href="https://github.com/e-ohtsuka/gui-design-studio"><img src="https://raw.githubusercontent.com/e-ohtsuka/gui-design-studio/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" width="390" alt="GUI Design Studioの実行画面"></a> |
+| **[File-Search](https://github.com/e-ohtsuka/file-search)**  <br>入力しにくい氏名の漢字も、思い出せる単語から検索。ファイル名に含まれる文字の一致数で候補を並べ、指定先へのコピー・連番付与を支援します。<br><sub>Python / Tkinter・ttk / ファイル処理</sub> | **[GUI Design Studio](https://github.com/e-ohtsuka/gui-design-studio)**  <br>Tkinter・ttk向けの配色や部品の形状をプレビューしながら調整。設定をJSONとPythonコードに出力し、GUIのデザイン調整を助けます。<br><sub>Python / Tkinter・ttk / テーマ設計</sub> |
 
-| 店舗向けカレンダーのPDF生成 | デザイン用の比率計算 |
+| 店舗休業日カレンダー — 印刷用PDFを作成 | GoldenRatio — 比率計算をすばやく |
 | :--- | :--- |
-| <a href="https://github.com/e-ohtsuka/store-holiday-calendar"><img src="https://raw.githubusercontent.com/e-ohtsuka/store-holiday-calendar/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC.png" alt="休業日カレンダー作成ツールの画面見本" width="340"></a><br><strong><a href="https://github.com/e-ohtsuka/store-holiday-calendar">休業日カレンダー作成ツール</a></strong><br>店舗の休業日をクリック操作で設定し、A4横に同じカレンダーを6面配置したPDFを生成します。公開版は店舗情報を架空のデータに置き換えたデモです。<br><sub>Python / Tkinter / PyMuPDF / Pillow</sub> | <a href="https://github.com/e-ohtsuka/golden-ratio"><img src="https://raw.githubusercontent.com/e-ohtsuka/golden-ratio/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" alt="GoldenRatioの画面見本" width="340"></a><br><strong><a href="https://github.com/e-ohtsuka/golden-ratio">GoldenRatio</a></strong><br>黄金比など6種類の比率を一度に計算するコンパクトなデスクトップツール。計算結果はクリックしてコピーできます。<br><sub>Python / Tkinter・ttk / 数値計算</sub> |
+| <a href="https://github.com/e-ohtsuka/store-holiday-calendar"><img src="https://raw.githubusercontent.com/e-ohtsuka/store-holiday-calendar/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC.png" width="390" alt="店舗休業日カレンダーの編集画面"></a> | <a href="https://github.com/e-ohtsuka/golden-ratio"><img src="https://raw.githubusercontent.com/e-ohtsuka/golden-ratio/main/docs/%E7%94%BB%E9%9D%A2%E8%A6%8B%E6%9C%AC_Windows%E5%AE%9F%E6%A9%9F.png" width="390" alt="GoldenRatioの実行画面"></a> |
+| **[店舗休業日カレンダー](https://github.com/e-ohtsuka/store-holiday-calendar)**  <br>休業日をクリックで指定し、印刷用のカレンダーをPDF生成。A4横に6面を配置でき、店舗での掲示・配布作業を効率化します。公開版は架空の店舗情報を使用しています。<br><sub>Python / Tkinter / PyMuPDF / Pillow</sub> | **[GoldenRatio](https://github.com/e-ohtsuka/golden-ratio)**  <br>黄金比など6種類の比率を一覧で計算するデスクトップツール。結果のクリックコピーに対応し、デザイン制作時の数値確認を手早く行えます。<br><sub>Python / Tkinter・ttk / 数値計算</sub> |
 
-## 技術・開発の進め方
+---
 
-- **言語・GUI**：Python、Tkinter／ttk
-- **ファイル・データ処理**：JSON、CSV、ファイル操作
-- **画像・PDF処理**：Pillow、PyMuPDF（休業日カレンダー作成ツール）
-- **テスト・ソース管理**：`unittest`、Git、GitHub
-- **生成AIの活用**：仕様検討、実装支援、テスト・ドキュメント整備。動作や画面を確認しながら改良しています。
+## 技術・開発スタイル
 
-各リポジトリには、ソースコード、操作説明、画面見本を掲載しています。実装内容やテストの範囲については、それぞれのREADMEを参照してください。
+| 領域 | 使用技術・取り組み |
+| :--- | :--- |
+| **Python・デスクトップGUI** | Python、Tkinter／ttk、Windowsでの操作性・高DPI表示 |
+| **AI・Web・クラウド連携** | MCP、GitHub OAuth、TypeScript、Cloudflare Workers／D1、PWA（MemoCha） |
+| **ファイル・帳票・データ処理** | JSON、CSV、ファイル操作、Pillow、PyMuPDF |
+| **品質・公開** | `unittest`、Git／GitHub、テストデータ、README・操作説明・画面見本 |
+| **生成AIの活用** | 仕様検討、実装支援、テスト・文書化。提案された変更を動作と表示で確認しながら改善 |
 
-## 取り組みたい分野
+### 開発で大切にしていること
 
-Pythonを用いた業務改善、ツール開発、DX推進に関わる開発業務に取り組みたいと考えています。
+**「作れた」で終わらず、「迷わず使える」まで考えること。**  
+入力のしやすさ、確認メッセージ、保存・復元、画面の文字の鮮明さなど、毎日の操作で感じる細部を改善しています。それぞれのリポジトリにソースコード・説明資料・検証情報を掲載しています。
