@@ -1,4 +1,22 @@
-# Python Projects
+<div align="center">
+
+<p><strong>PYTHON DEVELOPER / AI-ASSISTED DEVELOPMENT</strong></p>
+
+# 作れることと、使いたくなることは違う。
+
+**Python × デスクトップGUI × 生成AI・クラウド連携**
+
+使う人が迷わない道具づくりを目指し、仕様検討から実装・実機検証・改善まで取り組んでいます。
+
+### **[▶ 作品紹介サイトを見る — 5作品の画面と技術的な工夫](https://e-ohtsuka.github.io/e-ohtsuka/)**
+
+<sub>製品カタログ形式で各作品を紹介。画像の拡大表示やソースコードへのリンクもあります。</sub>
+
+**[MemoCha](https://github.com/e-ohtsuka/memocha)** · **[File-Search](https://github.com/e-ohtsuka/file-search)** · **[休業日カレンダー](https://github.com/e-ohtsuka/store-holiday-calendar)** · **[GUI Design Studio](https://github.com/e-ohtsuka/gui-design-studio)** · **[GoldenRatio](https://github.com/e-ohtsuka/golden-ratio)**
+
+</div>
+
+---
 
 ### 「面倒」を、毎日使えるツールに変える。
 
