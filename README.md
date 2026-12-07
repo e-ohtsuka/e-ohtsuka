@@ -39,7 +39,7 @@ Pythonを中心に、**業務の効率化・使いやすいデスクトップGUI
   <a href="https://github.com/e-ohtsuka/memocha"><img src="images/memocha_mobile.png" width="205" alt="MemoCha スマホWeb版の画面（テストデータ）"></a>
 </p>
 
-<p align="center"><sub>左：Windows版　｜　右：スマホ版（説明用サンプル画像）</sub></p>
+<p align="center"><sub>左：Windows版　｜　右：スマホ版（同じUIのオフラインプレビュー）</sub></p>
 
 **このアプリで工夫したこと**
 
@@ -51,10 +51,10 @@ Pythonを中心に、**業務の効率化・使いやすいデスクトップGUI
 
 **使用技術：** Python / Tkinter / TypeScript / Cloudflare Workers・D1 / GitHub OAuth / MCP / PWA
 
-**[ソースコード・README](https://github.com/e-ohtsuka/memocha)** ｜ **[機能紹介](https://github.com/e-ohtsuka/memocha/blob/main/機能紹介.html)** ｜ **[操作ガイド](https://github.com/e-ohtsuka/memocha/blob/main/操作ガイド.html)**
+**[ソースコード・README](https://github.com/e-ohtsuka/memocha)** ｜ **[機能紹介](https://e-ohtsuka.github.io/memocha/)** ｜ **[操作ガイド](https://e-ohtsuka.github.io/memocha/%E6%93%8D%E4%BD%9C%E3%82%AC%E3%82%A4%E3%83%89.html)** ｜ **[検証記録](https://github.com/e-ohtsuka/memocha/blob/main/docs/検証結果.md)**
 
-> **公開状況：v0.7.12（ソースコード公開版）**  
-> Windows版は単独でも利用できますが、スマホ・ChatGPT連携は利用者自身のCloudflare環境とGitHub OAuthの設定が必要です。第三者環境での一連の初期構築やEXE配布は検証途中です。画面には説明用のサンプルデータを使用しています。
+> **公開状況：Windows版 v0.7.14（ソースコード公開版）**  
+> Windows版は単独でも利用できますが、スマホ・ChatGPT連携には利用者自身のCloudflare環境とGitHub OAuthの設定が必要です。別PCでのEXE動作と第三者環境での初期構築は未確認で、EXE・配布用ZIPは公開していません。画面には説明用のサンプルデータを使用しています。
 
 ---
 
