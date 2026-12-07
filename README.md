@@ -1,19 +1,17 @@
 <div align="center">
-
-<p><strong>PYTHON DEVELOPER / AI-ASSISTED DEVELOPMENT</strong></p>
-
-# 作れることと、使いたくなることは違う。
-
-**Python × デスクトップGUI × 生成AI・クラウド連携**
-
-使う人が迷わない道具づくりを目指し、仕様検討から実装・実機検証・改善まで取り組んでいます。
-
-### **[▶ 作品紹介サイトを見る — 5作品の画面と技術的な工夫](https://e-ohtsuka.github.io/e-ohtsuka/)**
-
-<sub>製品カタログ形式で各作品を紹介。画像の拡大表示やソースコードへのリンクもあります。</sub>
-
-**[MemoCha](https://github.com/e-ohtsuka/memocha)** · **[File-Search](https://github.com/e-ohtsuka/file-search)** · **[休業日カレンダー](https://github.com/e-ohtsuka/store-holiday-calendar)** · **[GUI Design Studio](https://github.com/e-ohtsuka/gui-design-studio)** · **[GoldenRatio](https://github.com/e-ohtsuka/golden-ratio)**
-
+  <p><strong>PYTHON DEVELOPER / AI-ASSISTED DEVELOPMENT</strong></p>
+  <h1>作れることと、使いたくなることは違う。</h1>
+  <p><strong>Python × デスクトップGUI × 生成AI・クラウド連携</strong></p>
+  <p>使う人が迷わない道具づくりを目指し、仕様検討から実装・実機検証・改善まで取り組んでいます。</p>
+  <h2><a href="https://e-ohtsuka.github.io/e-ohtsuka/">▶ 作品紹介サイトを見る — 5作品の画面と技術的な工夫</a></h2>
+  <p><sub>製品カタログ形式で各作品を紹介。画像の拡大表示やソースコードへのリンクもあります。</sub></p>
+  <p>
+    <a href="https://github.com/e-ohtsuka/memocha"><strong>MemoCha</strong></a> ·
+    <a href="https://github.com/e-ohtsuka/file-search"><strong>File-Search</strong></a> ·
+    <a href="https://github.com/e-ohtsuka/store-holiday-calendar"><strong>休業日カレンダー</strong></a> ·
+    <a href="https://github.com/e-ohtsuka/gui-design-studio"><strong>GUI Design Studio</strong></a> ·
+    <a href="https://github.com/e-ohtsuka/golden-ratio"><strong>GoldenRatio</strong></a>
+  </p>
 </div>
 
 ---
