@@ -61,9 +61,14 @@ a{color:inherit}img{max-width:100%;display:block}button,a{touch-action:manipulat
 .image-dialog{width:min(96vw,1150px);max-width:96vw;max-height:94dvh;border:1px solid #ced8df;border-radius:9px;padding:15px 15px 12px;background:#f8f8f5;color:#243340;box-shadow:0 25px 100px #07111c99}
 .image-dialog::backdrop{background:rgba(5,13,23,.86);backdrop-filter:blur(5px)}
 .image-dialog figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
-.image-dialog img{display:block;max-width:100%;max-height:calc(94dvh - 105px);object-fit:contain}
+.image-dialog img{display:block;max-width:100%;max-height:calc(94dvh - 110px);object-fit:contain}
+.image-dialog .image-close-trigger{appearance:none;display:block;max-width:100%;margin:0 auto;padding:0;border:0;border-radius:4px;background:transparent;cursor:zoom-out}
+.image-dialog .image-close-trigger:focus-visible{outline:3px solid #1466ae;outline-offset:5px}
 .image-dialog figcaption{font-size:12px;line-height:1.6;color:#50616c;text-align:center}
-.image-dialog .zoom-close{display:block;margin:0 0 8px auto;border:1px solid #aebac3;background:#fff;color:#273c49;border-radius:4px;padding:9px 17px;font-size:12px;font-weight:700;cursor:pointer}
+.image-dialog .zoom-close{display:block;margin:0 0 12px auto;min-width:116px;border:2px solid #8c1d13;background:#b42318;color:#fff;border-radius:5px;padding:11px 19px;font-size:14px;font-weight:800;line-height:1.35;box-shadow:0 3px 11px #4d15143d;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.image-dialog .zoom-close:hover{background:#8c1d13;transform:translateY(-1px)}
+.image-dialog .zoom-close:focus-visible{outline:3px solid #176db8;outline-offset:3px}
+.image-dialog .zoom-close:active{transform:translateY(0)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.duo img{width:100%;max-height:295px;object-fit:contain}
 .kanji-demo{font-size:13px;font-weight:700;background:#f8fafb;color:#233d4c;border:1px solid #c5d2d8;padding:14px 18px;border-radius:6px;margin-bottom:18px}.kanji-demo span{color:#6c8290;font-size:10px;display:block;margin-bottom:6px}.kanji-demo b{color:#15749d}
 .approach{background:#322d2a;color:#f6efe5;padding:98px 0;position:relative;overflow:hidden}
@@ -166,7 +171,7 @@ a{color:inherit}img{max-width:100%;display:block}button,a{touch-action:manipulat
 <footer class="footer"><div class="container footer-inner"><div><div class="brand">e-ohtsuka <span>/ works</span></div><p>Python · AI-assisted development · Practical UI</p></div><a href="https://github.com/e-ohtsuka" target="_blank" rel="noopener noreferrer">GitHubプロフィールを見る ↗</a></div></footer>
 <dialog id="image-dialog" class="image-dialog" aria-label="作品の画面画像を拡大表示">
 <button type="button" class="zoom-close" aria-label="拡大画像を閉じる">閉じる</button>
-<figure><img id="dialog-image" alt=""><figcaption id="dialog-caption"></figcaption></figure>
+<figure><button type="button" class="image-close-trigger" aria-label="拡大画像をクリックして閉じる" title="クリックして閉じる"><img id="dialog-image" alt=""></button><figcaption id="dialog-caption"></figcaption></figure>
 </dialog>
 <script>
 (() => {
@@ -174,6 +179,7 @@ a{color:inherit}img{max-width:100%;display:block}button,a{touch-action:manipulat
   const expanded = document.getElementById('dialog-image');
   const caption = document.getElementById('dialog-caption');
   const closeButton = dialog.querySelector('.zoom-close');
+  const imageCloseButton = dialog.querySelector('.image-close-trigger');
   let previousFocus = null;
   document.querySelectorAll('[data-zoom]').forEach(button => {
     button.addEventListener('click', () => {
@@ -181,12 +187,13 @@ a{color:inherit}img{max-width:100%;display:block}button,a{touch-action:manipulat
       previousFocus = button;
       expanded.src = image.currentSrc || image.src;
       expanded.alt = image.alt;
-      caption.textContent = image.alt;
+      caption.textContent = image.alt + ' ｜ 画像をクリックして閉じることもできます';
       dialog.showModal();
       closeButton.focus();
     });
   });
   closeButton.addEventListener('click', () => dialog.close());
+  imageCloseButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     expanded.removeAttribute('src');
